@@ -329,12 +329,13 @@ int main() {
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
 
-    float lastFrame = 0.0f;
+    float lastFrame = glfwGetTime();
 
     while (!glfwWindowShouldClose(window)) {
         float currentFrame = glfwGetTime();
         float deltaTime = currentFrame - lastFrame;
         lastFrame = currentFrame;
+        if (deltaTime > 0.05f) deltaTime = 0.05f;
 
         processInput(window, deltaTime);
 
